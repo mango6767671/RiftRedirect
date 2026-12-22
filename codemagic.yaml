@@ -1,0 +1,27 @@
+
+workflows:
+  riftredirect-ios:
+    name: RiftRedirect iOS dylib
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    scripts:
+      - name: Install Rust
+        script: |
+          set -e
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          source "$HOME/.cargo/env"
+
+      - name: Add iOS target
+        script: |
+          source "$HOME/.cargo/env"
+          rustup target add aarch64-apple-ios
+
+      - name: Build RiftRedirect
+        script: |
+          set -e
+          source "$HOME/.cargo/env"
+          cargo build --release --target aarch64-apple-ios
+
+    artifacts:
+      - target/aarch64-apple-ios/release/libogfn_redirect.dylib
