@@ -1,1 +1,13 @@
-
+name: Build iOS dylib
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add aarch64-apple-ios
+      - run: cargo build --release --target aarch64-apple-ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libogfn_redirect
+          path: target/aarch64-apple-ios/release/libogfn_redirect.dylib
